@@ -65,35 +65,42 @@ jobs:
         with:
           payload: |
             {
-              "text": "Cypress Test Results",
-              "attachments": [
-                {
-                  "fallback": "Cypress Tests: ${{ job.status }}",
-                  "pretext": "Cypress Test Run Completed",
-                  "color": "${{ job.status == 'success' && '#36a64f' || '#ff0000' }}",
-                  "fields": [
-                    {
-                      "title": "Status",
-                      "value": "${{ job.status == 'success' && 'Success :white_check_mark:' || 'Failure :x:' }}",
-                      "short": true
-                    },
-                    {
-                      "title": "Repository",
-                      "value": "${{ github.repository }}",
-                      "short": true
-                    },
-                    {
-                      "title": "Workflow",
-                      "value": "${{ github.workflow }}",
-                      "short": true
-                    },
-                    {
-                      "title": "Details",
-                      "value": "<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Workflow Run>",
-                      "short": false
-                    }
-                  ]
-                }
+              "text": "Cypress Test Results ${{ job.status }}",
+              "attachments": 
+              [
+                  {
+                      "mrkdwn_in": ["text"],
+                      "color": "#36a64f",
+                      "pretext": "Optional pre-text that appears above the attachment block",
+                      "author_name": "author_name",
+                      "author_link": "http://flickr.com/bobby/",
+                      "author_icon": "https://placeimg.com/16/16/people",
+                      "title": "title",
+                      "title_link": "https://api.slack.com/",
+                      "text": "Optional `text` that appears within the attachment",
+                      "fields": 
+                      [
+                          {
+                              "title": "A field's title",
+                              "value": "This field's value",
+                              "short": false
+                          },
+                          {
+                              "title": "A short field's title",
+                              "value": "A short field's value",
+                              "short": true
+                          },
+                          {
+                              "title": "A second short field's title",
+                              "value": "A second short field's value",
+                              "short": true
+                          }
+                      ],
+                      "thumb_url": "http://placekitten.com/g/200/200",
+                      "footer": "footer",
+                      "footer_icon": "https://platform.slack-edge.com/img/default_application_icon.png",
+                      "ts": 123456789
+                  }
               ]
             }
         env:

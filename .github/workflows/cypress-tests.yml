@@ -66,13 +66,13 @@ jobs:
             {
               "attachments": [
                 {
-                  "color": "${{ job.status == 'success' ? '#36a64f' : '#ff0000' }}",
+                  "color": "${{ job.status == 'success' && '#36a64f' || '#ff0000' }}",
                   "blocks": [
                     {
                       "type": "section",
                       "text": {
                         "type": "mrkdwn",
-                        "text": "*Cypress Tests*: ${{ job.status }}\n*Repository*: ${{ github.repository }}\n*Workflow*: ${{ github.workflow }}\n*Details*: <https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Workflow Run>"
+                        "text": "*Cypress Tests*: ${{ job.status }} ${{ job.status == 'success' && ':white_check_mark:' || ':x:' }}\n*Repository*: ${{ github.repository }}\n*Workflow*: ${{ github.workflow }}\n*Details*: <https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Workflow Run>"
                       }
                     }
                   ]

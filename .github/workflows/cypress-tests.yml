@@ -65,11 +65,33 @@ jobs:
         with:
           payload: |
             {
-              "text": "Cypress Tests: ${{ job.status }}",
               "attachments": [
                 {
+                  "fallback": "Cypress Tests: ${{ job.status }}",
+                  "pretext": "Cypress Test Run Completed",
                   "color": "${{ job.status == 'success' && '#36a64f' || '#ff0000' }}",
-                  "text": "*Cypress Tests*: ${{ job.status }} ${{ job.status == 'success' && ':white_check_mark:' || ':x:' }}\n*Repository*: ${{ github.repository }}\n*Workflow*: ${{ github.workflow }}\n*Details*: <https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Workflow Run>"
+                  "fields": [
+                    {
+                      "title": "Status",
+                      "value": "${{ job.status == 'success' ? 'Success :white_check_mark:' : 'Failure :x:' }}",
+                      "short": true
+                    },
+                    {
+                      "title": "Repository",
+                      "value": "${{ github.repository }}",
+                      "short": true
+                    },
+                    {
+                      "title": "Workflow",
+                      "value": "${{ github.workflow }}",
+                      "short": true
+                    },
+                    {
+                      "title": "Details",
+                      "value": "<https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Workflow Run>",
+                      "short": false
+                    }
+                  ]
                 }
               ]
             }

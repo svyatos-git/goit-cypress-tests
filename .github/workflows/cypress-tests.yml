@@ -4,33 +4,67 @@ on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
 
 jobs:
   cypress-run:
     runs-on: ubuntu-latest
     steps:
+      # Step 1: Check out the repository
       - name: Checkout code
         uses: actions/checkout@v3
 
+      # Step 2: Install Node.js
       - name: Install Node.js
         uses: actions/setup-node@v3
         with:
           node-version: 20
 
+      # Step 3: Cache Node.js modules and Cypress binary
+      - name: Cache Node.js modules and Cypress binary
+        uses: actions/cache@v3
+        id: cache
+        with:
+          path: |
+            node_modules
+            ~/.cache/Cypress
+          key: cache-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            cache-${{ runner.os }}-
+
+      # Step 4: Install dependencies
       - name: Install dependencies
         run: npm install
 
+      # Step 5: Install Cypress binary (if not cached)
+      - name: Install Cypress binary
+        run: npx cypress install
+        if: steps.cache.outputs.cache-hit != 'true'
+
+      # Step 6: Run Cypress tests
       - name: Run Cypress tests
         run: npm run cypress:run
 
+      # Step 7: Upload test results
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cypress-results
+          path: |
+            cypress/screenshots
+            cypress/videos
+
+      # Step 8: Notify Slack
       - name: Notify Slack
         uses: slackapi/slack-github-action@v1
         if: always()
         with:
-          slack-message: |
-            Cypress Tests: ${{ job.status }}
-            Repository: ${{ github.repository }}
-            Workflow: ${{ github.workflow }}
-            Details: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          payload: |
+            {
+              "text": "Cypress Tests: ${{ job.status }}\nRepository: ${{ github.repository }}\nWorkflow: ${{ github.workflow }}\nDetails: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            }
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

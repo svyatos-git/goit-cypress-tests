@@ -65,7 +65,6 @@ jobs:
         with:
           payload: |
             {
-              "text": "Cypress Test Results ${{ job.status }}",
               "attachments": 
               [
                   {

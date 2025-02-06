@@ -57,14 +57,27 @@ jobs:
             cypress/screenshots
             cypress/videos
 
-      # Step 8: Notify Slack
+      # Step 8: Notify Slack with colored message
       - name: Notify Slack
         uses: slackapi/slack-github-action@v1
         if: always()
         with:
           payload: |
             {
-              "text": "Cypress Tests: ${{ job.status }}\nRepository: ${{ github.repository }}\nWorkflow: ${{ github.workflow }}\nDetails: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+              "attachments": [
+                {
+                  "color": "${{ job.status == 'success' ? '#36a64f' : '#ff0000' }}",
+                  "blocks": [
+                    {
+                      "type": "section",
+                      "text": {
+                        "type": "mrkdwn",
+                        "text": "*Cypress Tests*: ${{ job.status }}\n*Repository*: ${{ github.repository }}\n*Workflow*: ${{ github.workflow }}\n*Details*: <https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}|View Workflow Run>"
+                      }
+                    }
+                  ]
+                }
+              ]
             }
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

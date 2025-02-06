@@ -1,12 +1,14 @@
 name: Run Cypress Tests
 
 on:
+  schedule:
+    - cron: '*/5 * * * *' # Runs every 5 minutes
   push:
     branches:
-      - main
+      - main 
   pull_request:
-  schedule:
-    - cron: '*/5 * * * *'  # Run every 5 minutes
+    branches:
+      - main 
 
 jobs:
   cypress-run:

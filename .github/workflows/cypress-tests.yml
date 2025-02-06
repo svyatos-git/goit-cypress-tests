@@ -59,7 +59,7 @@ jobs:
             cypress/videos
 
       # Step 8: Notify Slack with colored message
-      - name: Notify Slack
+            - name: Notify Slack
         uses: slackapi/slack-github-action@v1
         if: always()
         with:
@@ -73,7 +73,7 @@ jobs:
                   "fields": [
                     {
                       "title": "Status",
-                      "value": "${{ job.status == 'success' ? 'Success :white_check_mark:' : 'Failure :x:' }}",
+                      "value": "${{ job.status == 'success' && 'Success :white_check_mark:' || 'Failure :x:' }}",
                       "short": true
                     },
                     {

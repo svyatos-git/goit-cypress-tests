@@ -11,43 +11,34 @@ on:
 jobs:
   cypress-run:
     runs-on: ubuntu-latest
+
     steps:
-      # Step 1: Check out the repository
       - name: Checkout code
         uses: actions/checkout@v3
 
-      # Step 2: Install Node.js
-      - name: Install Node.js
+      - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: 20
 
-      # Step 3: Cache Node.js modules and Cypress binary
-      - name: Cache Node.js modules and Cypress binary
+      - name: Cache dependencies
         uses: actions/cache@v3
-        id: cache
         with:
           path: |
             node_modules
             ~/.cache/Cypress
-          key: cache-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: cache-${{ runner.os }}-node-20-${{ hashFiles('package-lock.json') }}
           restore-keys: |
             cache-${{ runner.os }}-
 
-      # Step 4: Install dependencies
       - name: Install dependencies
-        run: npm install
+        run: npm ci
 
-      # Step 5: Install Cypress binary (if not cached)
-      - name: Install Cypress binary
-        run: npx cypress install
-        if: steps.cache.outputs.cache-hit != 'true'
-
-      # Step 6: Run Cypress tests
       - name: Run Cypress tests
-        run: npm run cypress:run
+        uses: cypress-io/github-action@v4
+        with:
+          install: true
 
-      # Step 7: Upload test results
       - name: Upload test results
         uses: actions/upload-artifact@v4
         if: always()
@@ -57,7 +48,6 @@ jobs:
             cypress/screenshots
             cypress/videos
 
-      # Step 8: Notify Slack with colored message
       - name: Notify Slack
         uses: slackapi/slack-github-action@v1
         if: always()
@@ -80,5 +70,5 @@ jobs:
                 }
               ]
             }
-          env:
+        env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}

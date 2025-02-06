@@ -65,41 +65,38 @@ jobs:
         with:
           payload: |
             {
-              "attachments": 
-              [
-                  {
-                      "mrkdwn_in": ["text"],
-                      "color": "#36a64f",
-                      "pretext": "Optional pre-text that appears above the attachment block",
-                      "author_name": "author_name",
-                      "author_link": "http://flickr.com/bobby/",
-                      "author_icon": "https://placeimg.com/16/16/people",
-                      "title": "title",
-                      "title_link": "https://api.slack.com/",
-                      "text": "Optional `text` that appears within the attachment",
-                      "fields": 
-                      [
-                          {
-                              "title": "A field's title",
-                              "value": "This field's value",
-                              "short": false
-                          },
-                          {
-                              "title": "A short field's title",
-                              "value": "A short field's value",
-                              "short": true
-                          },
-                          {
-                              "title": "A second short field's title",
-                              "value": "A second short field's value",
-                              "short": true
-                          }
-                      ],
-                      "thumb_url": "http://placekitten.com/g/200/200",
-                      "footer": "footer",
-                      "footer_icon": "https://platform.slack-edge.com/img/default_application_icon.png",
-                      "ts": 123456789
+              "text": "Cypress Test Results ${{ job.status }}",
+              "blocks": [
+                {
+                  "type": "section",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "Danny Torrence left the following review for your property:"
                   }
+                },
+                {
+                  "type": "section",
+                  "block_id": "section567",
+                  "text": {
+                    "type": "mrkdwn",
+                    "text": "<https://example.com|Overlook Hotel> \n :star: \n Doors had too many axe holes, guest in room 237 was far too rowdy, whole place felt stuck in the 1920s."
+                  },
+                  "accessory": {
+                    "type": "image",
+                    "image_url": "https://is5-ssl.mzstatic.com/image/thumb/Purple3/v4/d3/72/5c/d3725c8f-c642-5d69-1904-aa36e4297885/source/256x256bb.jpg",
+                    "alt_text": "Haunted hotel image"
+                  }
+                },
+                {
+                  "type": "section",
+                  "block_id": "section789",
+                  "fields": [
+                    {
+                      "type": "mrkdwn",
+                      "text": "*Average Rating*\n1.0"
+                    }
+                  ]
+                }
               ]
             }
         env:

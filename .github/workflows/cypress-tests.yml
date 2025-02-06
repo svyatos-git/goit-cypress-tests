@@ -67,7 +67,7 @@ jobs:
         with:
           payload: |
             {
-              "text": "Cypress Test Results: ${{ job.status == 'success' && ':white_check_mark:' || ':x:' }}",
+              "text": "Cypress Test Results: ${{ job.status == 'success' && ':white_check_mark: @pompodar' || ':x:' }}",
                "blocks": [
                 {
                   "type": "section",

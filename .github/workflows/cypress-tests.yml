@@ -65,7 +65,7 @@ jobs:
         with:
           payload: |
             {
-              "text": "Cypress Test Results ${{ job.status }} ${{ job.status == 'success' && '#36a64f' || '#ff0000' }}",
+              "text": "Cypress Test Results: ${{ job.status == 'success' && ':white_check_mark: Success' || ':x: Failure' }}",
                "blocks": [
                 {
                   "type": "section",

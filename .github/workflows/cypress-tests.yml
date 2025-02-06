@@ -1,6 +1,5 @@
 name: Run Cypress Tests
 
-# Trigger the workflow on a schedule
 on:
   schedule:
     - cron: '*/5 * * * *' # Runs every 5 minutes
@@ -25,10 +24,29 @@ jobs:
         with:
           node-version: 20 # Specify the Node.js version
 
-      # Step 3: Install dependencies
+      # Step 3: Cache Node.js modules
+      - name: Cache Node.js modules
+        uses: actions/cache@v3
+        with:
+          path: node_modules
+          key: node-modules-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            node-modules-${{ runner.os }}-
+
+      # Step 4: Install dependencies
       - name: Install dependencies
         run: npm install
 
-      # Step 4: Run Cypress tests
+      # Step 5: Run Cypress tests
       - name: Run Cypress tests
-        run: npm run cypress:run
+        run: npm run cypress:run -- --parallel --record
+
+      # Step 6: Upload test results
+      - name: Upload test results
+        uses: actions/upload-artifact@v3
+        if: always()
+        with:
+          name: cypress-results
+          path: |
+            cypress/screenshots
+            cypress/videos

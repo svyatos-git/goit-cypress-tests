@@ -7,12 +7,12 @@ describe("Visual Regression Tests - Multiple Pages (Desktop & Mobile)", () => {
         "/ua/courses/qa/",
         "/ua/courses/data-analytics/",
         "/ua/courses/cybersecurity/",
-        "/ua/courses/glossary/",
-        "/ua/courses/mini-courses/",
-        "/ua/courses/reviews/",
-        "/ua/courses/about-us/",
-        "/ua/courses/projects/",
-        "/ua/courses/contacts/",
+        "/ua/glossary/",
+        "/ua/mini-courses/",
+        "/ua/reviews/",
+        "/ua/about-us/",
+        "/ua/projects/",
+        "/ua/contacts/",
     ];
 
     const viewports = [

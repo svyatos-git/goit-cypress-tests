@@ -1,8 +1,18 @@
 describe("Visual Regression Tests - Multiple Pages (Desktop & Mobile)", () => {
     const pages = [
         "/",
+        "/ua/courses/",
         "/ua/courses/fullstack/",
-        // ... add all your page URLs
+        "/ua/courses/design/",
+        "/ua/courses/qa/",
+        "/ua/courses/data-analytics/",
+        "/ua/courses/cybersecurity/",
+        "/ua/courses/glossary/",
+        "/ua/courses/mini-courses/",
+        "/ua/courses/reviews/",
+        "/ua/courses/about-us/",
+        "/ua/courses/projects/",
+        "/ua/courses/contacts/",
     ];
 
     const viewports = [
@@ -10,7 +20,6 @@ describe("Visual Regression Tests - Multiple Pages (Desktop & Mobile)", () => {
         { width: 375, height: 812, name: "iphone-x" }, // iPhone X (example - adjust as needed)
         { width: 768, height: 1024, name: "ipad-portrait" }, // iPad Portrait
         { width: 1024, height: 768, name: "ipad-landscape" }, // iPad Landscape
-        // ... other viewports
     ];
 
     pages.forEach((path) => {

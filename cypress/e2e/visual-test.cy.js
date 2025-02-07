@@ -1,41 +1,48 @@
-describe("Visual Regression Tests - Multiple Pages (Desktop & Mobile)", () => {
-    const pages = [
+describe("Visual Regression Tests - Multiple Pages (Desktop & Mobile, All Languages)", () => {
+    const pagePaths = [
         "/",
-        "/ua/courses/",
-        "/ua/courses/fullstack/",
-        "/ua/courses/design/",
-        "/ua/courses/qa/",
-        "/ua/courses/data-analytics/",
-        "/ua/courses/cybersecurity/",
-        "/ua/glossary/",
-        "/ua/mini-courses/",
-        "/ua/reviews/",
-        "/ua/about-us/",
-        "/ua/projects/",
-        "/ua/contacts/",
+        "/courses/",
+        "/courses/fullstack/",
+        "/courses/design/",
+        "/courses/qa/",
+        "/courses/data-analytics/",
+        "/courses/cybersecurity/",
+        "/glossary/",
+        "/mini-courses/",
+        "/reviews/",
+        "/about-us/",
+        "/projects/",
+        "/contacts/",
     ];
+
+    const languages = ["ua", "ua-ru", "tr"];
 
     const viewports = [
-        { width: 1280, height: 1024, name: "desktop" }, // Desktop
-        { width: 375, height: 812, name: "iphone-x" }, // iPhone X (example - adjust as needed)
-        { width: 768, height: 1024, name: "ipad-portrait" }, // iPad Portrait
-        { width: 1024, height: 768, name: "ipad-landscape" }, // iPad Landscape
+        { width: 1280, height: 1024, name: "desktop" },
+        { width: 375, height: 812, name: "iphone-x" },
+        { width: 768, height: 1024, name: "ipad-portrait" },
+        { width: 1024, height: 768, name: "ipad-landscape" },
+        // ... other viewports
     ];
 
-    pages.forEach((path) => {
-        viewports.forEach((viewport) => {
-            it(`should capture snapshot of ${path} on ${viewport.name}`, () => {
-                // Use viewport.name
-                cy.viewport(viewport.width, viewport.height); // Correct viewport setting
+    languages.forEach((lang) => {
+        // Loop through languages
+        pagePaths.forEach((path) => {
+            // Loop through paths
+            viewports.forEach((viewport) => {
+                // Loop through viewports
+                const fullPath = `/${lang}${path}`; // Construct the full URL path
+                it(`should capture snapshot of ${fullPath} on ${viewport.name}`, () => {
+                    cy.viewport(viewport.width, viewport.height);
+                    cy.visit(fullPath);
 
-                cy.visit(path);
+                    // Wait for dynamic content (if any)
+                    // cy.get("#dynamic-content", { timeout: 10000 }).should("be.visible");
 
-                // Wait for dynamic content (if any) - Important!
-                // cy.get("#dynamic-content", { timeout: 10000 }).should("be.visible"); // Replace #dynamic-content
-
-                cy.percySnapshot(
-                    `${path.replace(/\//g, "-")}-${viewport.name}`
-                ); // Use viewport.name
+                    cy.percySnapshot(
+                        `${fullPath.replace(/\//g, "-")}-${viewport.name}`
+                    );
+                });
             });
         });
     });

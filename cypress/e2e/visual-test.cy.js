@@ -22,7 +22,6 @@ describe("Visual Regression Tests - Multiple Pages (Desktop & Mobile, All Langua
         { width: 375, height: 812, name: "iphone-x" },
         { width: 768, height: 1024, name: "ipad-portrait" },
         { width: 1024, height: 768, name: "ipad-landscape" },
-        // ... other viewports
     ];
 
     languages.forEach((lang) => {

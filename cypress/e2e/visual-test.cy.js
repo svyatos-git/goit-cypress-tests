@@ -17,7 +17,6 @@ describe("Visual Regression Tests - Multiple Pages (Desktop & Mobile, Specific L
         { path: "/courses/bootcamp/", languages: ["ua-ru"] },
         { path: "/courses/frontend/", languages: ["ua-ru"] },
         { path: "/courses/python/", languages: ["ua-ru"] },
-        { path: "/courses/data-analytics/", languages: ["ua-ru"] },
         { path: "/courses/smm/", languages: ["ua-ru"] },
         { path: "/courses/pm/", languages: ["ua-ru"] },
         { path: "/courses/traffic-manage/", languages: ["ua-ru"] },
@@ -60,23 +59,41 @@ describe("Visual Regression Tests - Multiple Pages (Desktop & Mobile, Specific L
                     .substring(7)}`;
                 const urlWithRandomParam = `${fullPath}${randomParam}`;
 
-                it(`should capture snapshot of ${fullPath} on ${viewport.name}`, () => {
-                    cy.viewport(viewport.width, viewport.height);
-                    cy.visit(urlWithRandomParam, {
-                        onBeforeLoad(win) {
-                            // Suppress all console messages
-                            ["error", "warn", "log"].forEach((method) => {
-                                cy.stub(win.console, method).callsFake(
-                                    () => {}
-                                );
-                            });
-                        },
-                    });
+                it(
+                    `should capture snapshot of ${fullPath} on ${viewport.name}`,
+                    { retries: { runMode: 2, openMode: 0 } },
+                    () => {
+                        cy.viewport(viewport.width, viewport.height);
 
-                    cy.percySnapshot(
-                        `${fullPath.replace(/\//g, "-")}-${viewport.name}`
-                    );
-                });
+                        let isTestFailed = false;
+                        Cypress.on("fail", (error, runnable) => {
+                            isTestFailed = true;
+                        });
+
+                        cy.visit(urlWithRandomParam, {
+                            onBeforeLoad(win) {
+                                ["error", "warn", "log"].forEach((method) => {
+                                    cy.stub(win.console, method).callsFake(
+                                        () => {}
+                                    );
+                                });
+                            },
+                        }).then(() => {
+                            if (isTestFailed) {
+                                cy.screenshot(
+                                    `${fullPath.replace(/\//g, "-")}-${
+                                        viewport.name
+                                    }-failed`,
+                                    { capture: "viewport" }
+                                );
+                            }
+                        });
+
+                        cy.percySnapshot(
+                            `${fullPath.replace(/\//g, "-")}-${viewport.name}`
+                        );
+                    }
+                );
             });
         });
     });

@@ -97,7 +97,7 @@ describe("Form Submission Tests", () => {
             //     "Email doesn't match the expected value"
             // );
 
-            // Validate product name length
+            // Validate product name length.
             // expect(formData["fields[product_name]"]).to.not.be.null;
             // expect(formData["fields[product_name]"].length).to.be.at.least(
             //     8,

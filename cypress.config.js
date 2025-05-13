@@ -10,5 +10,6 @@ module.exports = defineConfig({
         defaultCommandTimeout: 4000,
         baseUrl: "https://goit.global", // Your base URL
         chromeWebSecurity: false,
+        userAgent: "MyCypressTestBrowser/1.0", // Your custom User-Agent string for browser requests
     },
 });

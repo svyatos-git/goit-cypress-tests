@@ -77,10 +77,11 @@ describe("Form Submission Tests", () => {
             const formData = interception.request.body;
 
             // Perform assertions
-            // expect(formData["fields[name]"]).to.eq(
-            //     "test",
-            //     "Name doesn't match the expected value"
-            // );
+            expect(formData["fields[name]"]).to.eq(
+                "test",
+                "Name doesn't match the expected value"
+            );
+            
             // expect(formData["fields[phone]"]).to.eq(
             //     expectedPhone,
             //     "Phone doesn't match the expected value"

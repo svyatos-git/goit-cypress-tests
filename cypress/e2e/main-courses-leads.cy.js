@@ -28,7 +28,6 @@ describe("Form Submission Tests", () => {
                 req.headers["x-cypress-test"] = "true";
             }
         );
-        
 
         // Click on the first product card's link
         // cy.get(".product-card:nth-child(2)").find("a").click();

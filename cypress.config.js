@@ -9,5 +9,6 @@ module.exports = defineConfig({
         videoUploadOnPasses: false,
         defaultCommandTimeout: 4000,
         baseUrl: "https://goit.global", // Your base URL
+        chromeWebSecurity: false,
     },
 });

@@ -1,0 +1,46 @@
+describe("Contact Form - Integration Tests", () => {
+    const baseUrl = "https://dev.goit.global/";
+    const userAgent =
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Cypress/13.14.2 Chrome/118.0.5993.159 Electron/27.3.10 Safari/537.36";
+
+    beforeEach(() => {
+        cy.on("uncaught:exception", (err, runnable) => {
+            // Returning false here prevents Cypress from failing the test
+            return false;
+        });
+
+        // Visit the contact form page before each test
+        cy.visit(baseUrl, {
+            headers: {
+                "User-Agent": userAgent,
+            },
+        });
+    });
+
+    it("successfully submits the form with valid data", () => {
+        cy.log(`User Agent: ${navigator.userAgent}`);
+
+        cy.intercept("POST", baseUrl, (req) => {
+            // Add the custom header to the POST request
+            req.headers["X-Cypress-Test"] = "true";
+        }).as("submitForm");
+
+        // Fill in valid data
+        cy.get('[data-cy="name-input"]').type("John Doe");
+        cy.get('[data-cy="email-input"]').type("john@example.com");
+        cy.get('[data-cy="message-input"]').type(
+            "This is a valid message that is long enough."
+        );
+
+        // Submit the form
+        cy.get('[data-cy="submit-button"]').click();
+
+        // Wait for the AJAX request
+        cy.wait("@submitForm").its("response.body.success").should("be.true");
+
+        // Assert that the success message is displayed
+        cy.get("#success-message")
+            .should("be.visible")
+            .and("contain.text", "Thank you! Your message has been received.");
+    });
+});

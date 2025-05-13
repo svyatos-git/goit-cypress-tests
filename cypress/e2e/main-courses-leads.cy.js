@@ -89,9 +89,9 @@ describe("Form Submission Tests", () => {
             );
 
             // expect(formData["fields[phone]"]).to.eq(
-            //     expectedPhone,
-            //     "Phone doesn't match the expected value"
-            // );
+                expectedPhone,
+                "Phone doesn't match the expected value"
+            );
             // expect(formData["fields[email]"]).to.eq(
             //     "test12@qa.team",
             //     "Email doesn't match the expected value"

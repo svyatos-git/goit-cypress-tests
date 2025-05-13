@@ -11,7 +11,10 @@ describe("Form Submission Tests", () => {
 
     it(`sends form submission and checks data for locale`, () => {
         // Intercept the POST request
-        cy.intercept("POST", targetUrl).as("formSubmission");
+        cy.intercept("POST", targetUrl, (req) => {
+            // Add the custom header to the POST request
+            req.headers["x-cypress-test"] = "true";
+        }).as("formSubmission");
 
         cy.on("uncaught:exception", (err, runnable) => {
             // Returning false here prevents Cypress from failing the test
@@ -77,10 +80,10 @@ describe("Form Submission Tests", () => {
             const formData = interception.request.body;
 
             // Perform assertions
-            // expect(formData["fields[name]"]).to.eq(
-            //     "test",
-            //     "Name doesn't match the expected value"
-            // );
+            expect(formData["fields[name]"]).to.eq(
+                "test",
+                "Name doesn't match the expected value"
+            );
 
             // expect(formData["fields[phone]"]).to.eq(
             //     expectedPhone,

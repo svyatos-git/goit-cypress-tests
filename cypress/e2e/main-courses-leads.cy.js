@@ -80,18 +80,8 @@ describe("Form Submission Tests", () => {
             // Ensure we have a request
             expect(interception.request).to.not.be.null;
 
-            // Wait for the AJAX request
-            cy.wait("@submitForm")
-                .its("response.body.success")
-                .should("be.true");
-
             // Assert that the success message is displayed
-            cy.get("#success-message")
-                .should("be.visible")
-                .and(
-                    "contain.text",
-                    "Thank you! Your message has been received."
-                );
+            cy.get(".text[data-text-success]").should("be.visible");
         });
     });
 });

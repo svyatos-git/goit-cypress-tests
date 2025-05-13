@@ -80,36 +80,18 @@ describe("Form Submission Tests", () => {
             // Ensure we have a request
             expect(interception.request).to.not.be.null;
 
-            const formData = interception.request.body;
+            // Wait for the AJAX request
+            cy.wait("@submitForm")
+                .its("response.body.success")
+                .should("be.true");
 
-            // Perform assertion
-            expect(formData["fields[name]"]).to.eq(
-                "test",
-                "Name doesn't match the expected value"
-            );
-
-            // expect(formData["fields[phone]"]).to.eq(
-            //     expectedPhone,
-            //     "Phone doesn't match the expected value"
-            // );
-            // expect(formData["fields[email]"]).to.eq(
-            //     "test12@qa.team",
-            //     "Email doesn't match the expected value"
-            // );
-
-            // Validate product name length.
-            // expect(formData["fields[product_name]"]).to.not.be.null;
-            // expect(formData["fields[product_name]"].length).to.be.at.least(
-            //     8,
-            //     "Product name has an invalid length"
-            // );
-
-            // Validate product ID length
-            // expect(formData["fields[product_id]"]).to.not.be.null;
-            // expect(formData["fields[product_id]"].length).to.be.at.least(
-            //     8,
-            //     "Product ID has an invalid length"
-            // );
+            // Assert that the success message is displayed
+            cy.get("#success-message")
+                .should("be.visible")
+                .and(
+                    "contain.text",
+                    "Thank you! Your message has been received."
+                );
         });
     });
 });

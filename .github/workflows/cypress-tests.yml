@@ -18,7 +18,10 @@ jobs:
       # Step 1: Check out the repository
       - name: Checkout code
         uses: actions/checkout@v3
-      - run: npm help
+
+      # Step to get the public IP address
+      - name: Get Public IP Address
+        run: curl https://api.ipify.org
 
       # Step 2: Install Node.js
       - name: Install Node.js

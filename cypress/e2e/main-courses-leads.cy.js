@@ -21,7 +21,13 @@ describe("Form Submission Tests", () => {
             return false;
         });
 
-        cy.visit("https://goit.global/ua/courses/fullstack/?cache=no");
+        cy.visit(
+            "https://goit.global/ua/courses/fullstack/?cache=no",
+            (req) => {
+                // Add the custom header to the POST request
+                req.headers["x-cypress-test"] = "true";
+            }
+        );
 
         // Click on the first product card's link
         // cy.get(".product-card:nth-child(2)").find("a").click();

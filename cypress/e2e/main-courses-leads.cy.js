@@ -58,7 +58,7 @@ describe("Form Submission Tests", () => {
 
         cy.wait(500);
 
-        // Verify that the checkbox is checked
+        // Verify that the checkbox is checked.
         cy.get('input[name="user-policy"]').first().should("be.checked");
 
         cy.wait(500);

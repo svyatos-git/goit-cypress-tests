@@ -28,8 +28,6 @@ describe("Form Submission Tests", () => {
             }
         );
 
-        // Click on the first product card's link
-        // cy.get(".product-card:nth-child(2)").find("a").click();
         // Verify that the URL is correct
         cy.url().should(
             "eq",

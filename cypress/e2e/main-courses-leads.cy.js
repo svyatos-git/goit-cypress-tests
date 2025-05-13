@@ -6,7 +6,6 @@ describe("Form Submission Tests", () => {
         });
     });
 
-    const expectedPhone = "0987877676"; // Default to UA if locale not found
     const targetUrl = "https://goit.global/wp/wp-admin/admin-post.php";
 
     it(`sends form submission and checks data for locale`, () => {
